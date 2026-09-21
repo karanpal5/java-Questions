@@ -1,32 +1,19 @@
 class Solution {
-    public int maxProfit(int[] arr) {
+    public int maxProfit(int[] prices) {
+        int minPrice = prices[0];
+        int maxProfit = 0;
 
-        int n = arr.length;
-        int left[]= new int[n];
-        int right[]=new int [n];
-        left[0]=arr[0];
-        right[n-1]=arr[n-1];
+        for (int i = 1; i < prices.length; i++) {
+            // Update the lowest buying price
+            minPrice = Math.min(minPrice, prices[i]);
 
-        for(int i=1;i<n;i++){
+            // Profit if we sell today
+            int profit = prices[i] - minPrice;
 
-            left[i]=Math.min(left[i-1],arr[i]);
-
-        }
-        for(int i=n-2;i>=0;i--){
-
-            right[i]=Math.max(right[i+1],arr[i]);
-
+            // Update maximum profit
+            maxProfit = Math.max(maxProfit, profit);
         }
 
-        int ans =0;
-
-        for(int i=0;i<n;i++){
-
-            ans = Math.max(ans,right[i]-left[i]);
-
-        }
-        return ans;
-
-        
+        return maxProfit;
     }
 }
